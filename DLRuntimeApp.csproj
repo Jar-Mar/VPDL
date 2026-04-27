@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{D9C1146C-5E2C-4563-BE7A-0E09FC246566}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Sample</RootNamespace>
+    <AssemblyName>DLRuntimeApp</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Cognex.VisionPro" />
+    <Reference Include="Cognex.VisionPro.Blob, Version=93.0.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Program Files\Cognex\VisionPro\ReferencedAssemblies\Cognex.VisionPro.Blob.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Blob.Controls, Version=93.0.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Program Files\Cognex\VisionPro\ReferencedAssemblies\Cognex.VisionPro.Blob.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Core" />
+    <Reference Include="Cognex.VisionPro.ImageFile" />
+    <Reference Include="Cognex.VisionPro.Controls" />
+    <Reference Include="Cognex.VisionPro.DLRuntime" />
+    <Reference Include="Cognex.VisionPro.DLRuntime.Controls" />
+    <Reference Include="Cognex.Rbbt.Net">
+      <HintPath>$(VPRO_ROOT)\bin\Cognex.Rbbt.Net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Cognex.Vision.Core.Net">
+      <HintPath>$(VPRO_ROOT)\bin\Cognex.Vision.Core.Net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Cognex.Vision.Startup.Net">
+      <HintPath>$(VPRO_ROOT)\bin\Cognex.Vision.Startup.Net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.QuickBuild.Controls, Version=93.0.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Program Files\Cognex\VisionPro\ReferencedAssemblies\Cognex.VisionPro.QuickBuild.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.QuickBuild.Core, Version=93.0.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Program Files\Cognex\VisionPro\ReferencedAssemblies\Cognex.VisionPro.QuickBuild.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ToolGroup, Version=93.0.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Program Files\Cognex\VisionPro\ReferencedAssemblies\Cognex.VisionPro.ToolGroup.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ToolGroup.Controls, Version=93.0.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Program Files\Cognex\VisionPro\ReferencedAssemblies\Cognex.VisionPro.ToolGroup.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="ViDi.NET.Interfaces">
+      <HintPath>$(VPDL_ROOT_V41)\Cognex Deep Learning Studio\ViDi.NET.Interfaces.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ViDi.NET.Data">
+      <HintPath>$(VPDL_ROOT_V41)\Cognex Deep Learning Studio\ViDi.NET.Data.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ViDi.NET.Base">
+      <HintPath>$(VPDL_ROOT_V41)\Cognex Deep Learning Studio\ViDi.NET.Base.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ViDi.NET.Common">
+      <HintPath>$(VPDL_ROOT_V41)\Cognex Deep Learning Studio\ViDi.NET.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ViDi.NET">
+      <HintPath>$(VPDL_ROOT_V41)\Cognex Deep Learning Studio\ViDi.NET.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ViDi.NET.Local">
+      <HintPath>$(VPDL_ROOT_V41)\Cognex Deep Learning Studio\ViDi.NET.Local.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ViDi.NET.Extensions">
+      <HintPath>$(VPDL_ROOT_V41)\Cognex Deep Learning Studio\ViDi.NET.Extensions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ViDi.NET.Logging">
+      <HintPath>$(VPDL_ROOT_V41)\Cognex Deep Learning Studio\ViDi.NET.Logging.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ViDi.NET.VisionPro">
+      <HintPath>$(ProgramData)\Cognex\Designer\Plugins\Cognex\Cognex VPDL 4.1 Runtime Plugin for Designer\ViDi.NET.VisionPro.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DLRuntimeApp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DLRuntimeApp.Designer.cs">
+      <DependentUpon>DLRuntimeApp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="DLRuntimeApp.resx">
+      <DependentUpon>DLRuntimeApp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>cd $(TargetDir)
+    if exist VisionProDependencies\ (rmdir VisionProDependencies)
+    if exist ViDiDependencies\ (rmdir ViDiDependencies)
+    if exist ViDiPluginDependencies\ (rmdir ViDiPluginDependencies)
+    mklink /D VisionProDependencies "$(VPRO_ROOT)\bin"
+    mklink /D ViDiDependencies "$(VPDL_ROOT_V41)\Cognex Deep Learning Studio"
+    mklink /D ViDiPluginDependencies "$(ProgramData)\Cognex\Designer\Plugins\Cognex\Cognex VPDL 4.1 Runtime Plugin for Designer"
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
